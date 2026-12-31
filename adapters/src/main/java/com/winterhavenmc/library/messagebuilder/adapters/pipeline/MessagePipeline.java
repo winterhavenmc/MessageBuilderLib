@@ -154,7 +154,7 @@ public final class MessagePipeline implements Pipeline
 	}
 
 
-	private Component toComponent(final FinalMessageRecord finalMessageRecord)
+	public Component toComponent(final FinalMessageRecord finalMessageRecord)
 	{
 		return (finalMessageRecord.finalMessageString().isPresent())
 				? miniMessage.deserialize(finalMessageRecord.finalMessageString().get())
