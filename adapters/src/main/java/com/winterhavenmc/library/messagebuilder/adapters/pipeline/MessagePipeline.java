@@ -65,35 +65,11 @@ public final class MessagePipeline implements Pipeline
 	 * @param accessorCtx a context container for injecting dependencies into adapters
 	 * @return an instance of the message pipeline
 	 */
-	public static @NotNull MessagePipeline createMessagePipeline(final Plugin plugin,
-																 final MessageRepository messages,
-																 final SoundRepository sounds,
-																 final FormatterCtx formatterCtx,
-																 final AccessorCtx accessorCtx)
-	{
-		final LocalizedMessageRetriever localizedMessageRetriever = new LocalizedMessageRetriever(messages);
-		final MessageProcessor messageProcessor = MessageProcessor.create(formatterCtx, accessorCtx);
-		final MessageCooldownMap messageCooldownMap = new MessageCooldownMap();
-		final List<Sender> messageSenders = SenderFactory.createSenders(plugin, messageCooldownMap, sounds);
-
-		final MessagePipelineCtx pipelineCtx = new MessagePipelineCtx(localizedMessageRetriever, messageProcessor,
-				messageCooldownMap, formatterCtx.miniMessage(), messageSenders);
-		return new MessagePipeline(pipelineCtx);
-	}
-
-
-	/**
-	 * A static factory method to create the message processing pipeline
-	 *
-	 * @param formatterCtx a context container which contains instances of string formatters for specific types
-	 * @param accessorCtx a context container for injecting dependencies into adapters
-	 * @return an instance of the message pipeline
-	 */
-	static @NotNull MessagePipeline createComponentPipeline(final Plugin plugin,
-															final MessageRepository messages,
-															final SoundRepository sounds,
-															final FormatterCtx formatterCtx,
-															final AccessorCtx accessorCtx)
+	public static @NotNull MessagePipeline create(final Plugin plugin,
+												  final MessageRepository messages,
+												  final SoundRepository sounds,
+												  final FormatterCtx formatterCtx,
+												  final AccessorCtx accessorCtx)
 	{
 		final LocalizedMessageRetriever localizedMessageRetriever = new LocalizedMessageRetriever(messages);
 		final MessageProcessor messageProcessor = MessageProcessor.create(formatterCtx, accessorCtx);
