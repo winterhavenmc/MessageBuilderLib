@@ -124,6 +124,35 @@ class MessagePipelineTest
 		macroStringMap.put(MacroKey.of("RECIPIENT.NAME").isValid().orElseThrow(), "player name");
 	}
 
+	@Test
+	@Disabled
+	void create()
+	{
+		// Arrange
+
+		MessagePipeline messagePipeline = new MessagePipeline(pipelineCtx);
+
+		// Act
+		var result = MessagePipeline.create(pluginMock, messageRepositoryMock, soundRepositoryMock, formatterCtxMock, accessorCtxMock);
+
+
+	}
+
+	@Test
+	void initiate()
+	{
+	}
+
+	@Test
+	void retrieve()
+	{
+	}
+
+	@Test
+	void toComponent()
+	{
+	}
+
 
 //	@Test @DisplayName("Test process method with Valid parameter")
 //	void testInitiate()
