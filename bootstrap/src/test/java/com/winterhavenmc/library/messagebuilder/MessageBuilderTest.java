@@ -190,7 +190,7 @@ class MessageBuilderTest
 		try (MockedStatic<BootstrapUtility> bootstrapMockedStatic = Mockito.mockStatic(BootstrapUtility.class))
 		{
 			bootstrapMockedStatic.when(() -> MessagePipeline
-					.createMessagePipeline(pluginMock, messageRepositoryMock, soundRepositoryMock, formatterCtx, accessorCtx))
+					.create(pluginMock, messageRepositoryMock, soundRepositoryMock, formatterCtx, accessorCtx))
 					.thenReturn(messagePipelineMock);
 
 			// Act
