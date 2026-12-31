@@ -284,6 +284,18 @@ public final class YamlSoundRepository implements SoundRepository
 	}
 
 
+	/**
+	 * Test if sound effects are enabled in the plugin config.yml file
+	 *
+	 * @return true if sound effects are configured enabled, false if not
+	 */
+	@Override
+	public boolean soundEffectsEnabled()
+	{
+		return plugin.getConfig().getBoolean("sound-effects");
+	}
+
+
 	@Override
 	public Optional<String> matchLongest(final Enum<?> messageId)
 	{
