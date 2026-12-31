@@ -214,9 +214,30 @@ public final class YamlSoundRepository implements SoundRepository
 	@Override
 	public void play(final Location location, final Enum<?> soundId)
 	{
+		play(location, soundId.name());
+	}
+
+
+	/**
+	 * Play sound effect for location
+	 *
+	 * @param location the location at which to play sound
+	 * @param soundId  the sound identifier enum member name as String
+	 */
+	public void play(final Location location, final String soundId)
+	{
+		validate(location, Objects::isNull, logging(LogLevel.WARN, PARAMETER_NULL, LOCATION));
+		validate(soundId, Objects::isNull, logging(LogLevel.WARN, PARAMETER_NULL, SOUND_ID));
+		validate(soundId, String::isBlank, logging(LogLevel.WARN, STRING_BLANK, SOUND_ID));
 
 		// if location is null, do nothing and return
 		if (location == null)
+		{
+			return;
+		}
+
+		// if soundId is null or blank, do nothing and return
+		if (soundId == null || soundId.isBlank())
 		{
 			return;
 		}
