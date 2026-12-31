@@ -173,19 +173,10 @@ public final class YamlSoundRepository implements SoundRepository
 	 */
 	public void play(final CommandSender sender, final String soundId)
 	{
-		// if sound effects are configured false, do nothing and return
-		if (soundEffectsDisabled())
-		{
-			return;
-		}
-
-		// if sender is not a player do nothing and return
-		if (!(sender instanceof Player player))
-		{
-			return;
-		}
-
-		if (getRecord(soundId) instanceof ValidSoundRecord validSoundRecord
+		// if sound effects are configured enabled, play sound
+		if (soundEffectsEnabled()
+				&& sender instanceof Player player
+				&& getRecord(soundId) instanceof ValidSoundRecord validSoundRecord
 				&& validSoundRecord.enabled())
 		{
 			// check that sound name is valid
