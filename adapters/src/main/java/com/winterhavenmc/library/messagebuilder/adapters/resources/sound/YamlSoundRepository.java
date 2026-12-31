@@ -23,6 +23,7 @@ import com.winterhavenmc.library.messagebuilder.core.ports.resources.sound.Sound
 
 import com.winterhavenmc.library.messagebuilder.models.sound.SoundRecord;
 import com.winterhavenmc.library.messagebuilder.models.sound.ValidSoundRecord;
+import com.winterhavenmc.library.messagebuilder.models.validation.LogLevel;
 
 import org.bukkit.Location;
 import org.bukkit.Registry;
@@ -38,9 +39,9 @@ import java.util.logging.Logger;
 
 import static com.winterhavenmc.library.messagebuilder.adapters.resources.sound.SoundResourceConstant.RESOURCE_NAME;
 import static com.winterhavenmc.library.messagebuilder.models.validation.ErrorMessageKey.PARAMETER_NULL;
-import static com.winterhavenmc.library.messagebuilder.models.validation.Parameter.SOUND_RESOURCE_MANAGER;
-import static com.winterhavenmc.library.messagebuilder.models.validation.Validator.throwing;
-import static com.winterhavenmc.library.messagebuilder.models.validation.Validator.validate;
+import static com.winterhavenmc.library.messagebuilder.models.validation.ErrorMessageKey.STRING_BLANK;
+import static com.winterhavenmc.library.messagebuilder.models.validation.Parameter.*;
+import static com.winterhavenmc.library.messagebuilder.models.validation.Validator.*;
 
 
 /**
