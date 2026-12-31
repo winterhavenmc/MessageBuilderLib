@@ -108,8 +108,8 @@ public interface SoundRepository
 	boolean soundEffectsDisabled();
 
 
+	boolean soundEffectsEnabled();
+
+
 	Optional<String> matchLongest(Enum<?> messageId);
-
-
-	void play(CommandSender sender, String keyString);
 }
