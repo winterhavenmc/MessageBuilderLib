@@ -94,6 +94,11 @@ public final class YamlSoundRepository implements SoundRepository
 	}
 
 
+	/**
+	 * get all keys from the sound configuration
+	 *
+	 * @return a Collection of Section of sound configuration keys
+	 */
 	@Override
 	public Set<String> getKeys()
 	{
@@ -101,6 +106,12 @@ public final class YamlSoundRepository implements SoundRepository
 	}
 
 
+	/**
+	 * Test string is valid bukkit sound name
+	 *
+	 * @param name the string to test
+	 * @return true if passed string is contained in the Bukkit sounds enum; false if not
+	 */
 	@Override
 	public boolean isValidBukkitSoundName(final String key)
 	{
@@ -115,6 +126,12 @@ public final class YamlSoundRepository implements SoundRepository
 	}
 
 
+	/**
+	 * Test string is valid sound config key in sounds.yml file
+	 *
+	 * @param key the string to test
+	 * @return true if passed string is a valid key in sounds.yml file; false if not
+	 */
 	@Override
 	public boolean isValidSoundConfigKey(final String key)
 	{
@@ -126,7 +143,7 @@ public final class YamlSoundRepository implements SoundRepository
 	 * Get bukkit sound name for sound config file key
 	 *
 	 * @param key sound config file key
-	 * @return Section - the bukkit sound name for key
+	 * @return Section - the Bukkit sound name for key
 	 */
 	@Override
 	public String getBukkitSoundName(final String key)
@@ -152,7 +169,7 @@ public final class YamlSoundRepository implements SoundRepository
 	 * Play sound effect for player
 	 *
 	 * @param sender  the command sender (player) to play sound
-	 * @param soundId the sound identifier enum member
+	 * @param soundId the sound identifier enum member name as String
 	 */
 	public void play(final CommandSender sender, final String soundId)
 	{
@@ -243,6 +260,11 @@ public final class YamlSoundRepository implements SoundRepository
 	}
 
 
+	/**
+	 * Test if sound effects are disabled in the plugin config.yml file
+	 *
+	 * @return true if sound effects are configured disabled, false if not
+	 */
 	@Override
 	public boolean soundEffectsDisabled()
 	{
