@@ -113,9 +113,9 @@ public final class YamlSoundRepository implements SoundRepository
 	 * @return true if passed string is contained in the Bukkit sounds enum; false if not
 	 */
 	@Override
-	public boolean isValidBukkitSoundName(final String key)
+	public boolean isValidBukkitSoundName(final String name)
 	{
-		return isRegistrySound(key);
+		return isRegistrySound(name);
 	}
 
 
