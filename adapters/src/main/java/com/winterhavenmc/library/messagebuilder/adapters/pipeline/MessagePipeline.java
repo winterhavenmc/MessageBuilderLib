@@ -57,6 +57,7 @@ public final class MessagePipeline implements Pipeline
 		this.miniMessage = ctx.miniMessage();
 	}
 
+
 	/**
 	 * A static factory method to create the message processing pipeline
 	 *
