@@ -51,6 +51,15 @@ public interface SoundRepository
 
 
 	/**
+	 * Play sound effect for player
+	 *
+	 * @param sender  the command sender (player) to play sound
+	 * @param soundId the sound identifier enum member name as String
+	 */
+	void play(CommandSender sender, String soundId);
+
+
+	/**
 	 * Play sound effect for location
 	 *
 	 * @param location the location at which to play sound
@@ -63,12 +72,18 @@ public interface SoundRepository
 	 * Test string is valid bukkit sound name
 	 *
 	 * @param name the string to test
-	 * @return true if passed string is contained in the bukkit sounds enum; false if not
+	 * @return true if passed string is contained in the Bukkit sounds enum; false if not
 	 */
 	@Deprecated
 	boolean isValidBukkitSoundName(String name);
 
 
+	/**
+	 * Test string is valid Bukkit registry sound name
+	 *
+	 * @param name the string to test
+	 * @return true if passed string is a valid Bukkit registry sound name; false if not
+	 */
 	boolean isRegistrySound(String name);
 
 
@@ -85,7 +100,7 @@ public interface SoundRepository
 	 * Get bukkit sound name for sound config file key
 	 *
 	 * @param key sound config file key
-	 * @return Section - the bukkit sound name for key
+	 * @return Section - the Bukkit sound name for key
 	 */
 	String getBukkitSoundName(String key);
 
