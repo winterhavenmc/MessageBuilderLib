@@ -1,4 +1,4 @@
-package com.winterhavenmc.library.messagebuilder;
+package com.winterhavenmc.library.messagebuilder.core.context;
 
 import com.winterhavenmc.library.messagebuilder.core.ports.resources.language.ConstantRepository;
 import com.winterhavenmc.library.messagebuilder.core.ports.resources.language.ItemRepository;
