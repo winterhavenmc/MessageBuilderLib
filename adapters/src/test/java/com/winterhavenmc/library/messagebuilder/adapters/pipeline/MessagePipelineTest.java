@@ -98,7 +98,7 @@ class MessagePipelineTest
 		MessagePipelineCtx messagePipelineCtx = new MessagePipelineCtx(messageRetrieverMock, messageProcessorMock,
 				cooldownMap, MiniMessage.miniMessage(), List.of(messageSenderMock, titleSenderMock));
 
-		messagePipeline = new MessagePipeline(messagePipelineCtx);
+//		messagePipeline = new MessagePipeline(messagePipelineCtx);
 
 		recordKey = MessageKey.of(ENABLED_MESSAGE).isValid().orElseThrow();
 
