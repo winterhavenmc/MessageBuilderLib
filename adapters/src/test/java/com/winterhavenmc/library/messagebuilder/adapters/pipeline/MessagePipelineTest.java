@@ -67,6 +67,11 @@ class MessagePipelineTest
 	@Mock Player playerMock;
 	@Mock KyoriMessageSender messageSenderMock;
 	@Mock KyoriTitleSender titleSenderMock;
+	@Mock MessageRepository messageRepositoryMock;
+	@Mock SoundRepository soundRepositoryMock;
+	@Mock ConfigRepository configRepositoryMock;
+	@Mock FormatterCtx formatterCtxMock;
+	@Mock AccessorCtx accessorCtxMock;
 
 	Recipient.Valid recipient;
 	CooldownMap cooldownMap;
