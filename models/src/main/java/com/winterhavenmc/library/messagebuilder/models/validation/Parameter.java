@@ -86,6 +86,7 @@ public enum Parameter
 	RESOURCE_TYPE("resourceType"),
 	SECTION("section"),
 	SECTION_SUPPLIER("sectionSupplier"),
+	SOUND_ID("soundId"),
 	SOUND_RESOURCE("soundResource"),
 	SOUND_RESOURCE_MANAGER("soundResourceManager"),
 	TARGET_DIR_PATH("targetDirPath"),
