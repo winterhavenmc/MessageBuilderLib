@@ -203,7 +203,6 @@ public final class YamlLanguageResourceInstaller implements ResourceInstaller
 	 *     <li>Any occurrence of two or more slashes (/) are to be replaced with a single slash</li>
 	 *     </ol>
 	 *
-	 *
 	 * @param resourcePath the {@code resource path name to be sanitized
 	 * @return The sanitized resource path {@code Section}
 	 */
