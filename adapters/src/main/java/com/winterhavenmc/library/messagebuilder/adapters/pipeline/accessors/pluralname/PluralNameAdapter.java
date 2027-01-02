@@ -21,7 +21,6 @@ import com.winterhavenmc.library.messagebuilder.core.context.AccessorCtx;
 import com.winterhavenmc.library.messagebuilder.core.ports.pipeline.accessors.Accessor;
 import com.winterhavenmc.library.messagebuilder.core.ports.pipeline.accessors.pluralname.PluralNameable;
 import org.bukkit.inventory.ItemStack;
-import com.winterhavenmc.library.messagebuilder.core.ports.pipeline.resolvers.itemname.ItemPluralNameResolver;
 
 import java.util.Optional;
 
@@ -36,7 +35,7 @@ import java.util.Optional;
  * <ul>
  *     <li>Objects implementing {@link PluralNameable}</li>
  *     <li>{@link ItemStack} — mapped to {@link PluralNameable#getPluralName()}</li>
- *     {@link ItemPluralNameResolver ItemPluralNameResolver}</li>
+ *     <li>{@link com.winterhavenmc.library.messagebuilder.core.ports.pipeline.resolvers.itemname.ItemPluralNameResolver ItemPluralNameResolver}</li>
  * </ul>
  *
  * @see PluralNameable

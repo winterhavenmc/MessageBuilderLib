@@ -202,11 +202,10 @@ public final class YamlLanguageResourceInstaller implements ResourceInstaller
 	 *     <li>any number of leading slashes (/) are to be removed</li>
 	 *     <li>Any occurrence of two or more slashes (/) are to be replaced with a single slash</li>
 	 *     </ol>
-	 *
-	 *
+	 * </p>
 	 * @param resourcePath the {@code resource path name to be sanitized
 	 * @return The sanitized resource path {@code Section}
-	 */
+	*/
 	String sanitizeResourcePath(final String resourcePath)
 	{
 		return resourcePath
