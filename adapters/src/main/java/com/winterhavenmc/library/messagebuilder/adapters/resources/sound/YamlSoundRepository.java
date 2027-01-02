@@ -49,7 +49,7 @@ import static com.winterhavenmc.library.messagebuilder.models.validation.Validat
  */
 public final class YamlSoundRepository implements SoundRepository
 {
-	public static final String YAML_DELIMITER = ".";
+	private static final String YAML_DELIMITER = ".";
 	private final Plugin plugin;
 	private final ConfigurationProvider configurationProvider;
 
