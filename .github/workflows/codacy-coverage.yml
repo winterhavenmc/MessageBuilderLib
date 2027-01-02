@@ -34,7 +34,6 @@ jobs:
       uses: codacy/codacy-coverage-reporter-action@v1.3.0
       with:
         project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
-        coverage-reporter-version: 13.13.15
 
 #      run: |
 #        curl -Ls https://coverage.codacy.com/get.sh -o codacy-coverage-reporter.sh
