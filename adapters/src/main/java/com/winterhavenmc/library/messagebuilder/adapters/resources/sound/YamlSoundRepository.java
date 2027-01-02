@@ -49,6 +49,7 @@ import static com.winterhavenmc.library.messagebuilder.models.validation.Validat
  */
 public final class YamlSoundRepository implements SoundRepository
 {
+	public static final String YAML_DELIMITER = ".";
 	private final Plugin plugin;
 	private final ConfigurationProvider configurationProvider;
 
@@ -86,11 +87,11 @@ public final class YamlSoundRepository implements SoundRepository
 		final Configuration soundConfiguration = this.configurationProvider.getConfiguration();
 
 		return SoundRecord.of(soundId,
-				soundConfiguration.getBoolean(soundId + "." + Field.ENABLED),
-				soundConfiguration.getBoolean(soundId + "." + Field.PLAYER_ONLY),
-				soundConfiguration.getString(soundId + "." + Field.SOUND_NAME),
-				(float) soundConfiguration.getDouble(soundId + "." + Field.VOLUME),
-				(float) soundConfiguration.getDouble(soundId + "." + Field.PITCH));
+				soundConfiguration.getBoolean(soundId + YAML_DELIMITER + Field.ENABLED),
+				soundConfiguration.getBoolean(soundId + YAML_DELIMITER + Field.PLAYER_ONLY),
+				soundConfiguration.getString(soundId + YAML_DELIMITER + Field.SOUND_NAME),
+				(float) soundConfiguration.getDouble(soundId + YAML_DELIMITER + Field.VOLUME),
+				(float) soundConfiguration.getDouble(soundId + YAML_DELIMITER + Field.PITCH));
 	}
 
 
@@ -148,7 +149,7 @@ public final class YamlSoundRepository implements SoundRepository
 	@Override
 	public String getBukkitSoundName(final String key)
 	{
-		return this.configurationProvider.getConfiguration().getString(key + "." + Field.SOUND_NAME);
+		return this.configurationProvider.getConfiguration().getString(key + YAML_DELIMITER + Field.SOUND_NAME);
 	}
 
 
