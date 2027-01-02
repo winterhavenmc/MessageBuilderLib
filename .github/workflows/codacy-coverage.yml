@@ -1,4 +1,4 @@
-name: Codacy Coverage
+name: Codacy Coverage Reporter
 
 on:
   push:
@@ -9,29 +9,48 @@ on:
 permissions: read-all
 
 jobs:
-  build-and-report:
-    name: Generate Coverage Report
+  codacy-coverage-reporter:
     runs-on: ubuntu-latest
-
+    name: codacy-coverage-reporter
     steps:
-    # 1. Checkout code
-    - name: Checkout code
-      uses: actions/checkout@v5
+      - uses: actions/checkout@v2
+      - name: Run codacy-coverage-reporter
+        uses: codacy/codacy-coverage-reporter-action@v1.3.0
+        with:
+          project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
+          # or
+          # api-token: ${{ secrets.CODACY_API_TOKEN }}
+          # coverage-reports: <PATH_TO_REPORT>
+          # or a comma-separated list for multiple reports
+          # coverage-reports: <PATH_TO_REPORT>, <PATH_TO_REPORT>
 
-    # 2. Set up Java
-    - name: Set up JDK 25
-      uses: actions/setup-java@v5
-      with:
-        distribution: 'temurin'
-        java-version: '25'
 
-    # 3. Build with Maven and generate coverage report
-    - name: Build and generate coverage report
-      run: mvn clean verify
 
-    # 4. Upload coverage report to Codacy
-    - name: Codacy Coverage Reporter
-      uses: codacy/codacy-coverage-reporter-action@v1.3.0
+#jobs:
+#  build-and-report:
+#    name: Generate Coverage Report
+#    runs-on: ubuntu-latest
+#
+#    steps:
+#    # 1. Checkout code
+#    - name: Checkout code
+#      uses: actions/checkout@v5
+#
+#    # 2. Set up Java
+#    - name: Set up JDK 25
+#      uses: actions/setup-java@v5
+#      with:
+#        distribution: 'temurin'
+#        java-version: '25'
+#
+#    # 3. Build with Maven and generate coverage report
+#    - name: Build and generate coverage report
+#      run: mvn clean verify
+#
+#    # 4. Upload coverage report to Codacy
+#    - name: Codacy Coverage Reporter
+#      uses: codacy/codacy-coverage-reporter-action@v1.3.0
+
 
 #    - name: Upload to Codacy
 #      with:
