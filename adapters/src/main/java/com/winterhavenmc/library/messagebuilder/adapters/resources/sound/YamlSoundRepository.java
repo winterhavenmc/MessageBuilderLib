@@ -23,6 +23,7 @@ import com.winterhavenmc.library.messagebuilder.core.ports.resources.sound.Sound
 
 import com.winterhavenmc.library.messagebuilder.models.sound.SoundRecord;
 import com.winterhavenmc.library.messagebuilder.models.sound.ValidSoundRecord;
+import com.winterhavenmc.library.messagebuilder.models.validation.LogLevel;
 
 import org.bukkit.Location;
 import org.bukkit.Registry;
@@ -38,9 +39,9 @@ import java.util.logging.Logger;
 
 import static com.winterhavenmc.library.messagebuilder.adapters.resources.sound.SoundResourceConstant.RESOURCE_NAME;
 import static com.winterhavenmc.library.messagebuilder.models.validation.ErrorMessageKey.PARAMETER_NULL;
-import static com.winterhavenmc.library.messagebuilder.models.validation.Parameter.SOUND_RESOURCE_MANAGER;
-import static com.winterhavenmc.library.messagebuilder.models.validation.Validator.throwing;
-import static com.winterhavenmc.library.messagebuilder.models.validation.Validator.validate;
+import static com.winterhavenmc.library.messagebuilder.models.validation.ErrorMessageKey.STRING_BLANK;
+import static com.winterhavenmc.library.messagebuilder.models.validation.Parameter.*;
+import static com.winterhavenmc.library.messagebuilder.models.validation.Validator.*;
 
 
 /**
@@ -48,6 +49,7 @@ import static com.winterhavenmc.library.messagebuilder.models.validation.Validat
  */
 public final class YamlSoundRepository implements SoundRepository
 {
+	private static final String YAML_DELIMITER = ".";
 	private final Plugin plugin;
 	private final ConfigurationProvider configurationProvider;
 
@@ -85,14 +87,19 @@ public final class YamlSoundRepository implements SoundRepository
 		final Configuration soundConfiguration = this.configurationProvider.getConfiguration();
 
 		return SoundRecord.of(soundId,
-				soundConfiguration.getBoolean(soundId + "." + Field.ENABLED),
-				soundConfiguration.getBoolean(soundId + "." + Field.PLAYER_ONLY),
-				soundConfiguration.getString(soundId + "." + Field.SOUND_NAME),
-				(float) soundConfiguration.getDouble(soundId + "." + Field.VOLUME),
-				(float) soundConfiguration.getDouble(soundId + "." + Field.PITCH));
+				soundConfiguration.getBoolean(soundId + YAML_DELIMITER + Field.ENABLED),
+				soundConfiguration.getBoolean(soundId + YAML_DELIMITER + Field.PLAYER_ONLY),
+				soundConfiguration.getString(soundId + YAML_DELIMITER + Field.SOUND_NAME),
+				(float) soundConfiguration.getDouble(soundId + YAML_DELIMITER + Field.VOLUME),
+				(float) soundConfiguration.getDouble(soundId + YAML_DELIMITER + Field.PITCH));
 	}
 
 
+	/**
+	 * get all keys from the sound configuration
+	 *
+	 * @return a Collection of Section of sound configuration keys
+	 */
 	@Override
 	public Set<String> getKeys()
 	{
@@ -100,10 +107,16 @@ public final class YamlSoundRepository implements SoundRepository
 	}
 
 
+	/**
+	 * Test string is valid bukkit sound name
+	 *
+	 * @param name the string to test
+	 * @return true if passed string is contained in the Bukkit sounds enum; false if not
+	 */
 	@Override
-	public boolean isValidBukkitSoundName(final String key)
+	public boolean isValidBukkitSoundName(final String name)
 	{
-		return isRegistrySound(key);
+		return isRegistrySound(name);
 	}
 
 
@@ -114,6 +127,12 @@ public final class YamlSoundRepository implements SoundRepository
 	}
 
 
+	/**
+	 * Test string is valid sound config key in sounds.yml file
+	 *
+	 * @param key the string to test
+	 * @return true if passed string is a valid key in sounds.yml file; false if not
+	 */
 	@Override
 	public boolean isValidSoundConfigKey(final String key)
 	{
@@ -125,12 +144,12 @@ public final class YamlSoundRepository implements SoundRepository
 	 * Get bukkit sound name for sound config file key
 	 *
 	 * @param key sound config file key
-	 * @return Section - the bukkit sound name for key
+	 * @return Section - the Bukkit sound name for key
 	 */
 	@Override
 	public String getBukkitSoundName(final String key)
 	{
-		return this.configurationProvider.getConfiguration().getString(key + "." + Field.SOUND_NAME);
+		return this.configurationProvider.getConfiguration().getString(key + YAML_DELIMITER + Field.SOUND_NAME);
 	}
 
 
@@ -151,23 +170,14 @@ public final class YamlSoundRepository implements SoundRepository
 	 * Play sound effect for player
 	 *
 	 * @param sender  the command sender (player) to play sound
-	 * @param soundId the sound identifier enum member
+	 * @param soundId the sound identifier enum member name as String
 	 */
 	public void play(final CommandSender sender, final String soundId)
 	{
-		// if sound effects are configured false, do nothing and return
-		if (soundEffectsDisabled())
-		{
-			return;
-		}
-
-		// if sender is not a player do nothing and return
-		if (!(sender instanceof Player player))
-		{
-			return;
-		}
-
-		if (getRecord(soundId) instanceof ValidSoundRecord validSoundRecord
+		// if sound effects are configured enabled, play sound
+		if (soundEffectsEnabled()
+				&& sender instanceof Player player
+				&& getRecord(soundId) instanceof ValidSoundRecord validSoundRecord
 				&& validSoundRecord.enabled())
 		{
 			// check that sound name is valid
@@ -205,9 +215,30 @@ public final class YamlSoundRepository implements SoundRepository
 	@Override
 	public void play(final Location location, final Enum<?> soundId)
 	{
+		play(location, soundId.name());
+	}
+
+
+	/**
+	 * Play sound effect for location
+	 *
+	 * @param location the location at which to play sound
+	 * @param soundId  the sound identifier enum member name as String
+	 */
+	public void play(final Location location, final String soundId)
+	{
+		validate(location, Objects::isNull, logging(LogLevel.WARN, PARAMETER_NULL, LOCATION));
+		validate(soundId, Objects::isNull, logging(LogLevel.WARN, PARAMETER_NULL, SOUND_ID));
+		validate(soundId, String::isBlank, logging(LogLevel.WARN, STRING_BLANK, SOUND_ID));
 
 		// if location is null, do nothing and return
 		if (location == null)
+		{
+			return;
+		}
+
+		// if soundId is null or blank, do nothing and return
+		if (soundId == null || soundId.isBlank())
 		{
 			return;
 		}
@@ -242,10 +273,27 @@ public final class YamlSoundRepository implements SoundRepository
 	}
 
 
+	/**
+	 * Test if sound effects are disabled in the plugin config.yml file
+	 *
+	 * @return true if sound effects are configured disabled, false if not
+	 */
 	@Override
 	public boolean soundEffectsDisabled()
 	{
 		return !plugin.getConfig().getBoolean("sound-effects");
+	}
+
+
+	/**
+	 * Test if sound effects are enabled in the plugin config.yml file
+	 *
+	 * @return true if sound effects are configured enabled, false if not
+	 */
+	@Override
+	public boolean soundEffectsEnabled()
+	{
+		return plugin.getConfig().getBoolean("sound-effects");
 	}
 
 

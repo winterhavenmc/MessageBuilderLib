@@ -23,6 +23,7 @@ import com.winterhavenmc.library.messagebuilder.adapters.resources.sound.YamlSou
 
 import com.winterhavenmc.library.messagebuilder.core.context.AccessorCtx;
 import com.winterhavenmc.library.messagebuilder.core.context.FormatterCtx;
+import com.winterhavenmc.library.messagebuilder.core.context.RepositoryContainer;
 import com.winterhavenmc.library.messagebuilder.core.message.Message;
 import com.winterhavenmc.library.messagebuilder.core.ports.resources.language.*;
 import com.winterhavenmc.library.messagebuilder.core.ports.resources.sound.SoundRepository;
@@ -190,7 +191,7 @@ class MessageBuilderTest
 		try (MockedStatic<BootstrapUtility> bootstrapMockedStatic = Mockito.mockStatic(BootstrapUtility.class))
 		{
 			bootstrapMockedStatic.when(() -> MessagePipeline
-					.createMessagePipeline(pluginMock, messageRepositoryMock, soundRepositoryMock, formatterCtx, accessorCtx))
+					.create(pluginMock, messageRepositoryMock, soundRepositoryMock, formatterCtx, accessorCtx))
 					.thenReturn(messagePipelineMock);
 
 			// Act
