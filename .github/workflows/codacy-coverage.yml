@@ -1,4 +1,4 @@
-name: Codacy Coverage
+name: Codacy Coverage Reporter
 
 on:
   push:
@@ -7,6 +7,24 @@ on:
       - develop-2.0
 
 permissions: read-all
+
+#jobs:
+#  codacy-coverage-reporter:
+#    runs-on: ubuntu-latest
+#    name: codacy-coverage-reporter
+#    steps:
+#      - uses: actions/checkout@v2
+#      - name: Run codacy-coverage-reporter
+#        uses: codacy/codacy-coverage-reporter-action@v1.3.0
+#        with:
+#          project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
+#          # or
+#          # api-token: ${{ secrets.CODACY_API_TOKEN }}
+#          coverage-reports: target/site/kover/report.xml
+#          # or a comma-separated list for multiple reports
+#          # coverage-reports: <PATH_TO_REPORT>, <PATH_TO_REPORT>
+
+
 
 jobs:
   build-and-report:
@@ -33,14 +51,15 @@ jobs:
     - name: Codacy Coverage Reporter
       uses: codacy/codacy-coverage-reporter-action@v1.3.0
 
-#    - name: Upload to Codacy
-#      with:
-#        coverage-reporter-version: 13.13.15
 
-#      env:
-#        CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}
-#      run: |
-#        curl -Ls https://coverage.codacy.com/get.sh -o codacy-coverage-reporter.sh
-#        chmod +x codacy-coverage-reporter.sh
-#        ./codacy-coverage-reporter.sh report \
-#          -r target/site/kover/report.xml
+    - name: Upload to Codacy
+      with:
+        coverage-reporter-version: 13.13.15
+
+      env:
+        CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}
+      run: |
+        curl -Ls https://coverage.codacy.com/get.sh -o codacy-coverage-reporter.sh
+        chmod +x codacy-coverage-reporter.sh
+        ./codacy-coverage-reporter.sh report \
+          -r target/site/kover/report.xml
